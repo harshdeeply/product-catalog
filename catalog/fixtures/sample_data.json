@@ -1,0 +1,374 @@
+[
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Electrical"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Hand Tools"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 3,
+  "fields": {
+    "name": "Lighting"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 4,
+  "fields": {
+    "name": "Power Tools"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 5,
+  "fields": {
+    "name": "Safety Gear"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 1,
+  "fields": {
+    "name": "Bestseller"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 2,
+  "fields": {
+    "name": "Budget"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 3,
+  "fields": {
+    "name": "Cordless"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 4,
+  "fields": {
+    "name": "Heavy Duty"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 5,
+  "fields": {
+    "name": "Indoor"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 6,
+  "fields": {
+    "name": "Insulated"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 7,
+  "fields": {
+    "name": "LED"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 8,
+  "fields": {
+    "name": "Outdoor"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 9,
+  "fields": {
+    "name": "Rechargeable"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 10,
+  "fields": {
+    "name": "Waterproof"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 1,
+  "fields": {
+    "name": "20V Drill Driver",
+    "description": "Compact drill with a rechargeable battery and two speed settings.",
+    "category": 4,
+    "tags": [
+      1,
+      3,
+      9
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 2,
+  "fields": {
+    "name": "Circular Saw",
+    "description": "Battery powered saw for cutting plywood and framing lumber.",
+    "category": 4,
+    "tags": [
+      3,
+      4,
+      9
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 3,
+  "fields": {
+    "name": "Rotary Hammer",
+    "description": "Corded hammer drill for boring into concrete and masonry.",
+    "category": 4,
+    "tags": [
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 4,
+  "fields": {
+    "name": "Angle Grinder",
+    "description": "Grinder for cutting and polishing metal.",
+    "category": 4,
+    "tags": [
+      2,
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 5,
+  "fields": {
+    "name": "Claw Hammer",
+    "description": "Steel hammer with a shock absorbing grip.",
+    "category": 2,
+    "tags": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 6,
+  "fields": {
+    "name": "Insulated Screwdriver Set",
+    "description": "Six screwdrivers rated for work near live circuits.",
+    "category": 2,
+    "tags": [
+      1,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 7,
+  "fields": {
+    "name": "Lineman Pliers",
+    "description": "Pliers for gripping, twisting and cutting copper wire.",
+    "category": 2,
+    "tags": [
+      4,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 8,
+  "fields": {
+    "name": "Tape Measure",
+    "description": "25 foot tape measure with a locking steel blade.",
+    "category": 2,
+    "tags": [
+      2
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 9,
+  "fields": {
+    "name": "Wire Stripper",
+    "description": "Strips and cuts solid and stranded wire.",
+    "category": 2,
+    "tags": [
+      2,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 10,
+  "fields": {
+    "name": "LED Work Light",
+    "description": "Portable battery light for dark job sites.",
+    "category": 3,
+    "tags": [
+      3,
+      7,
+      8,
+      9
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 11,
+  "fields": {
+    "name": "LED Floodlight",
+    "description": "Wall mounted floodlight for yards and loading areas.",
+    "category": 3,
+    "tags": [
+      7,
+      8,
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 12,
+  "fields": {
+    "name": "LED Panel Light",
+    "description": "Flat ceiling panel for offices and corridors.",
+    "category": 3,
+    "tags": [
+      5,
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 13,
+  "fields": {
+    "name": "Headlamp",
+    "description": "Hands free light with a rechargeable battery.",
+    "category": 3,
+    "tags": [
+      3,
+      7,
+      9,
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 14,
+  "fields": {
+    "name": "Copper Wire Spool",
+    "description": "500 feet of solid copper wire for branch circuits.",
+    "category": 1,
+    "tags": [
+      5,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 15,
+  "fields": {
+    "name": "Weatherproof Outlet Box",
+    "description": "Sealed box that protects outlets from rain and dust.",
+    "category": 1,
+    "tags": [
+      8,
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 16,
+  "fields": {
+    "name": "Circuit Breaker",
+    "description": "20 amp single pole breaker for residential panels.",
+    "category": 1,
+    "tags": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 17,
+  "fields": {
+    "name": "Outdoor Extension Cord",
+    "description": "50 foot cord with a cold resistant jacket.",
+    "category": 1,
+    "tags": [
+      4,
+      8,
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 18,
+  "fields": {
+    "name": "Hard Hat",
+    "description": "Lightweight helmet with an adjustable suspension.",
+    "category": 5,
+    "tags": [
+      1,
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 19,
+  "fields": {
+    "name": "Electrical Gloves",
+    "description": "Rubber gloves for work near live circuits.",
+    "category": 5,
+    "tags": [
+      4,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 20,
+  "fields": {
+    "name": "Safety Glasses",
+    "description": "Clear glasses with a scratch resistant coating.",
+    "category": 5,
+    "tags": [
+      2,
+      5,
+      8
+    ]
+  }
+}
+]

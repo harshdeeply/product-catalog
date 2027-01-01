@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+    #id_tags { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #ccc; padding: .5rem; text-align: left; vertical-align: top; }
+    .errorlist { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+
+  <form method="get">
+    {{ form.as_div }}
+    <p>
+      <button type="submit">Apply</button>
+      <a href="{% url 'catalog:product_list' %}">Clear</a>
+    </p>
+  </form>
+
+  {% if form.is_valid %}
+    {# length evaluates the queryset once, and the loop below reuses the result. #}
+    <p>{{ products|length }} product{{ products|length|pluralize }} found</p>
+  {% endif %}
+
+  {% if products %}
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Description</th><th>Category</th><th>Tags</th></tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.description }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.tags.all|join:", " }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</body>
+</html>
