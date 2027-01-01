@@ -11,8 +11,13 @@ class ProductFilterForm(forms.Form):
         queryset=Category.objects.all(), required=False, empty_label='All categories'
     )
     tags = forms.ModelMultipleChoiceField(
-        label='Tags (match all)',
         queryset=Tag.objects.all(),
         required=False,
         widget=forms.CheckboxSelectMultiple,
+    )
+    # "All" comes first so that it is the default when nothing is submitted.
+    match = forms.ChoiceField(
+        label='Products must have',
+        choices=[('all', 'All selected tags'), ('any', 'Any selected tag')],
+        required=False,
     )

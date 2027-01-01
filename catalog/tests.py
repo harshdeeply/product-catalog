@@ -66,6 +66,28 @@ class ProductListTests(TestCase):
             {'tags': [self.cordless.pk, self.outdoor.pk]}, [self.lamp, self.saw]
         )
 
+    def test_match_any_needs_one_tag_and_has_no_duplicates(self):
+        self.assertResults(
+            {'tags': [self.cordless.pk, self.outdoor.pk], 'match': 'any'},
+            [self.drill, self.lamp, self.saw],
+        )
+
+    def test_match_any_without_tags_lists_everything(self):
+        self.assertResults(
+            {'match': 'any'}, [self.drill, self.hammer, self.lamp, self.saw]
+        )
+
+    def test_match_any_combines_with_search_and_category(self):
+        self.assertResults(
+            {
+                'q': 'battery',
+                'category': self.tools.pk,
+                'tags': [self.cordless.pk, self.outdoor.pk],
+                'match': 'any',
+            },
+            [self.drill, self.saw],
+        )
+
     def test_search_category_and_tags_combine(self):
         self.assertResults(
             {
@@ -77,7 +99,7 @@ class ProductListTests(TestCase):
         )
 
     def test_invalid_filters_show_an_error_and_no_results(self):
-        for params in ({'category': '9999'}, {'tags': ['9999']}, {'tags': ['abc']}):
+        for params in ({'category': '9999'}, {'tags': ['9999']}, {'tags': ['abc']}, {'match': 'x'}):
             with self.subTest(params=params):
                 response = self.client.get(self.url, params)
                 self.assertContains(response, 'errorlist')

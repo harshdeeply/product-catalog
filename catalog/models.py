@@ -36,11 +36,16 @@ class ProductQuerySet(models.QuerySet):
             return self
         return self.filter(category=category)
 
-    def with_tags(self, tags):
-        """Match products that have every one of the given tags."""
+    def with_tags(self, tags, match_any=False):
+        """Match products that have all of the given tags, or at least one of them."""
+        if not tags:
+            return self
+        if match_any:
+            # The join returns a row per matching tag, so remove the duplicates.
+            return self.filter(tags__in=tags).distinct()
         queryset = self
         # Each filter() call gets its own join, so each tag can match a different
-        # row. A single filter(tags__in=tags) would match products with any tag.
+        # row of the tag table.
         for tag in tags:
             queryset = queryset.filter(tags=tag)
         return queryset

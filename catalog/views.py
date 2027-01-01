@@ -13,7 +13,10 @@ def product_list(request):
         products = (
             Product.objects.search(form.cleaned_data['q'])
             .in_category(form.cleaned_data['category'])
-            .with_tags(form.cleaned_data['tags'])
+            .with_tags(
+                form.cleaned_data['tags'],
+                match_any=form.cleaned_data['match'] == 'any',
+            )
             .with_related()
         )
     else:
